@@ -7,6 +7,7 @@
 - Customer registration and sign-in with bcrypt password hashing and 12-hour JWT sessions.
 - Role separation for `CUSTOMER`, `AGENT` and `ADMIN`; API checks roles and ticket ownership.
 - Customer ticket creation, search, status filtering and paginated API results.
+- Explicit ticket state transitions, agent self-claim for unassigned work, and admin assignment to active agents.
 - Agent queue access, status updates and private internal notes (filtered from customer API responses).
 - Admin ticket assignment to active agents and cross-workspace overview aggregations from MongoDB.
 - Ticket history, first response tracking, priority-based calendar-hour deadlines, and Socket.IO message events.
