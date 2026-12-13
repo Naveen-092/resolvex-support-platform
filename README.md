@@ -18,9 +18,25 @@
 
 This is an assessment MVP. SLA deadlines use calendar time, not business hours. Uploads are stored on the API server's local disk; production deployments should use managed object storage and add file-content inspection. Email delivery, password reset, department administration and broad browser end-to-end coverage are outside this version.
 
-## Demo screenshot
+## Screenshots
+
+These screens use the local demo data seeded by `npm run seed`.
+
+### Customer dashboard
 
 ![ResolveX customer dashboard](docs/screenshots/customer-dashboard.png)
+
+### Ticket creation
+
+![ResolveX ticket creation form](docs/screenshots/ticket-creation.png)
+
+### Administrator overview
+
+![ResolveX administrator dashboard](docs/screenshots/admin-dashboard.jpg)
+
+### Agent ticket conversation
+
+![ResolveX agent ticket conversation](docs/screenshots/agent-ticket-detail.jpg)
 
 ## Stack and architecture
 
