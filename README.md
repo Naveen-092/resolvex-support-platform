@@ -2,6 +2,13 @@
 
 **Every issue has a solution.** ResolveX is a full-stack support workspace for customer questions and internal IT requests. It gives requesters a place to submit and follow tickets while support staff manage conversations, status and priority from one queue.
 
+## Live demo
+
+- **Application:** [resolvex-support-platform.onrender.com](https://resolvex-support-platform.onrender.com)
+- **API health:** [resolvex-api-9de6.onrender.com/api/health](https://resolvex-api-9de6.onrender.com/api/health)
+
+The free API may take about a minute to wake after inactivity. This is a demo; don’t enter sensitive personal or payment information. Uploaded files may not persist across free-service restarts or redeploys.
+
 ## Features
 
 - Customer registration and sign-in with bcrypt password hashing and 12-hour JWT sessions.
