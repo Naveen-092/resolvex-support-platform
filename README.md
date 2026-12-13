@@ -103,6 +103,29 @@ Requirements: Node.js 20+, npm, and MongoDB Community Server or a MongoDB URI.
 
 The seed script only creates/updates its explicitly configured development administrator and demo users. It must not be run against a production database. Demo agents and customers use `DemoPass123!`; the admin uses the password supplied in `server/.env`.
 
+## Optional live deployment (Render + MongoDB Atlas)
+
+This is a public assessment demo. Use a dedicated Atlas database and demo accounts; do not enter real customer or payment information.
+
+1. Create an Atlas cluster and a database user. Add the Render API service's outbound IP ranges to the Atlas project's IP access list. Keep the database user's role limited to the ResolveX database.
+2. In Render, create a **Web Service** from this GitHub repository for the API:
+   - Root directory: `server`
+   - Build command: `npm ci`
+   - Start command: `npm start`
+   - Health check path: `/api/health`
+   - Environment variables: `MONGODB_URI`, a strong `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` (at least 12 characters), and `CLIENT_URL` (set this after creating the frontend).
+3. Create a **Static Site** from the same repository for React:
+   - Root directory: `client`
+   - Build command: `npm ci && npm run build`
+   - Publish directory: `dist`
+   - Environment variables: `VITE_API_URL=https://<api-host>/api` and `VITE_SOCKET_URL=https://<api-host>`.
+   - Add a rewrite from `/*` to `/index.html` so React Router paths work when refreshed.
+4. Copy the frontend's public URL into the API's `CLIENT_URL` variable, then redeploy the API. This must be the frontend origin only, without a path or trailing slash.
+5. Seed the dedicated Atlas database once using the seed script and the same Atlas URI/admin credentials. Never point the seed script at a production database.
+6. Verify `/api/health`, register/sign in, create a ticket, reply as an agent, and test the Socket.IO notifications. Check that the app works after refreshing a nested route.
+
+The API stores attachments on local disk. Free Render services can sleep when idle and lose local file changes on spin-down/redeploy, so attachment retention is not guaranteed there. Use persistent or object storage if uploaded files must survive. Review the host's current plan limits before deploying.
+
 ## Tests and verification
 
 - `npm test` runs the server's Node test runner and client Vitest suite.
