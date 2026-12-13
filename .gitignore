@@ -4,3 +4,5 @@ dist
 coverage
 uploads
 *.log
+/work/mongodb-data/
+/work/mongodb.log

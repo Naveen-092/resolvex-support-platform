@@ -1,0 +1,200 @@
+/* Shared visual refinement: clearer type, calmer surfaces, and consistent focus states. */
+:root {
+  --ink: #20243a;
+  --muted: #747b91;
+  --line: #e7eaf2;
+  --purple: #6557e8;
+  --purple-dark: #5142d0;
+  --paper: #fff;
+}
+
+body {
+  color: var(--ink);
+  background: #f5f6fb;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea { font-size: inherit; }
+.app-shell { background: #f5f6fb; }
+.sidebar { background: #fff; box-shadow: 4px 0 24px #25274206; }
+.brand { font-size: 20px; }
+.workspace { padding: 12px 10px; border-radius: 12px; background: #fff; }
+.workspace strong { font-size: 12px; }
+.workspace small { font-size: 11px; }
+.nav-label { font-size: 10px; }
+.nav-link { min-height: 42px; font-size: 13px; border-radius: 10px; }
+.nav-link.active { box-shadow: inset 3px 0 #6859e8; }
+.help-box { padding: 15px; border-radius: 12px; background: linear-gradient(145deg, #f8f7ff, #f3f2fb); }
+.help-box strong { font-size: 12px; }
+.help-box p { font-size: 11px; }
+.help-link { font-size: 11px; }
+
+.topbar {
+  height: 70px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding-inline: clamp(22px, 3.2vw, 48px);
+  box-shadow: 0 1px 0 #e7eaf2;
+}
+.breadcrumbs { font-size: 12px; }
+.top-actions { gap: 17px; }
+.command-search { height: 38px; width: 260px; border-radius: 10px; font-size: 12px; }
+.command-search input { font-size: 12px; }
+.icon-button { width: 36px; height: 36px; border-radius: 10px; }
+.icon-button:hover { background: #f5f4ff; color: #5e50d9; }
+.user-meta b { font-size: 12px; }
+.user-meta small { font-size: 10px; }
+
+.page-content { padding: clamp(28px, 3vw, 44px) clamp(22px, 3.2vw, 48px) 32px; }
+.eyebrow, .auth-kicker { font-size: 10px; letter-spacing: 1.35px; }
+.page-heading { margin-bottom: 30px; }
+.page-heading h1, .detail-title h1 { font-size: clamp(24px, 2vw, 30px); letter-spacing: -1px; }
+.page-heading p, .detail-title p { font-size: 13px; line-height: 1.6; }
+.button { min-height: 40px; height: auto; padding: 0 16px; border-radius: 9px; font-size: 12px; }
+.button.small { min-height: 34px; padding-inline: 12px; font-size: 11px; }
+.button.primary { background: linear-gradient(135deg, #7567ef, #5c4ddb); box-shadow: 0 5px 14px #6657e82e; }
+.button.primary:hover { box-shadow: 0 8px 18px #6657e83b; }
+
+.stats-grid { gap: 16px; margin-bottom: 24px; }
+.stat-card, .panel { border-color: #e7eaf2; border-radius: 14px; box-shadow: 0 2px 8px #20243a04; }
+.stat-card { min-height: 132px; padding: 19px 20px 16px; transition: transform .18s ease, box-shadow .18s ease; }
+.stat-card:hover { transform: translateY(-2px); box-shadow: 0 10px 26px #20243a0b; }
+.stat-top { font-size: 12px; }
+.stat-icon { width: 36px; height: 36px; border-radius: 11px; }
+.stat-value { font-size: 30px; margin-top: 8px; }
+.stat-sub { font-size: 10px; }
+.content-grid { gap: 18px; }
+.panel-head { padding: 20px 22px; }
+.panel-head h2 { font-size: 15px; }
+.panel-head p { font-size: 11px; }
+.text-link { font-size: 11px; }
+th { font-size: 9px; padding-block: 14px; }
+td { font-size: 11px; padding-block: 15px; }
+.ticket-cell { gap: 11px; }
+.ticket-symbol { width: 34px; height: 34px; border-radius: 9px; }
+.ticket-cell b { font-size: 12px; }
+.ticket-cell small { font-size: 10px; }
+.status, .priority { font-size: 10px; padding: 6px 9px; }
+.satisfaction { min-height: 210px; padding: 22px; border-color: #e6e3ff; background: linear-gradient(145deg, #f0efff, #f6f5ff); }
+.mini-eyebrow { font-size: 9px; }
+.satisfaction h2 { font-size: 18px; }
+.satisfaction p { font-size: 11px; }
+.quick-card { padding: 16px; }
+.quick-card b { font-size: 12px; }
+.quick-card p { font-size: 10px; }
+.footer { font-size: 10px; }
+
+.form-panel { padding: 25px; }
+.form-panel > label, .form-row label { font-size: 12px; }
+.form-panel input, .form-panel select, .form-panel textarea,
+.auth-input input, .account-create input, .account-create select,
+.category-create input, .sla-row input, .feedback-block select, .feedback-block textarea {
+  min-height: 42px;
+  padding: 10px 12px;
+  border-color: #dfe3ed;
+  border-radius: 9px;
+  font-size: 12px;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+.form-panel textarea { min-height: 130px; }
+.field-hint { font-size: 10px; }
+.form-aside { padding: 22px; border-radius: 14px; }
+.form-aside h3 { font-size: 15px; }
+.steps b { font-size: 11px; }
+.steps small { font-size: 10px; }
+.list-panel { min-height: 360px; }
+.list-toolbar { padding: 16px 20px; }
+.search-field, .select-wrap { height: 40px; border-radius: 9px; font-size: 12px; }
+.search-field input, .select-wrap select { font-size: 12px; }
+.detail-grid { gap: 18px; }
+.conversation-panel > .panel-head { padding: 20px 22px; }
+.description-block, .message { gap: 13px; padding: 19px 22px; }
+.message-author { font-size: 12px; }
+.message-author time { font-size: 10px; }
+.description-block p, .message-content p { font-size: 12px; line-height: 1.75; }
+.reply-box { margin: 16px 20px 4px; padding: 14px; border-radius: 11px; }
+.reply-box textarea { min-height: 86px; font-size: 12px; }
+.reply-footer { padding-top: 12px; }
+.reply-footer small { font-size: 10px; }
+.details-panel { padding: 20px; border-radius: 14px; }
+.details-panel h3 { font-size: 14px; }
+.detail-field > span:first-child, .detail-field b { font-size: 11px; }
+.status-action { min-height: 38px; border-radius: 8px; font-size: 11px; }
+.help-topic { padding: 22px; min-height: 205px; border-radius: 14px; }
+.help-topic h2 { font-size: 16px; }
+.help-topic p { font-size: 12px; line-height: 1.7; }
+.account-create { padding: 20px; border-radius: 14px; }
+.account-create label { font-size: 11px; }
+.person-cell b { font-size: 12px; }
+.person-cell small { font-size: 10px; }
+.report-panel, .settings-panel { padding: 21px; border-radius: 14px; }
+.report-panel h2 { font-size: 15px; }
+.bar-row > div:first-child { font-size: 11px; }
+.category-list > div { padding: 13px 17px; }
+.category-list span b { font-size: 11px; }
+.category-list span small { font-size: 10px; }
+.category-toggle { padding: 8px 10px; border-radius: 8px; font-size: 9px; }
+.sla-row label { font-size: 9px; }
+.toast { border-radius: 10px; font-size: 12px; }
+
+.auth-page { background: #fff; }
+.auth-decoration { background: radial-gradient(ellipse at 80% 20%, #e9e5ff 0, transparent 38%), linear-gradient(155deg, #f4f2ff 0%, #efedff 100%); }
+.auth-hero h1 { font-size: clamp(42px, 4.4vw, 58px); }
+.auth-hero > p { font-size: 14px; }
+.auth-main { padding-inline: clamp(32px, 8vw, 120px); }
+.auth-form-wrap h2 { font-size: 28px; }
+.auth-subtitle { font-size: 13px; }
+.auth-form > label { font-size: 12px; }
+.auth-input input { height: 46px; }
+.auth-row, .auth-switch { font-size: 11px; }
+.auth-submit { min-height: 46px; }
+.auth-terms, .auth-footer { font-size: 10px; }
+
+input:focus-visible, select:focus-visible, textarea:focus-visible,
+button:focus-visible, a:focus-visible {
+  outline: 3px solid #796deb52;
+  outline-offset: 2px;
+}
+
+@media (max-width: 1050px) {
+  .topbar { padding-inline: 24px; }
+  .page-content { padding-inline: 24px; }
+}
+
+@media (max-width: 780px) {
+  .topbar { height: 62px; padding-inline: 14px; }
+  .command-search { width: 40px; height: 38px; }
+  .page-content { padding: 26px 18px; }
+  .page-heading { margin-bottom: 22px; }
+  .stats-grid { gap: 11px; }
+  .stat-card { min-height: 116px; padding: 15px; }
+  .right-stack { gap: 12px; }
+  .footer { margin-inline: 18px; }
+}
+
+@media (max-width: 520px) {
+  .page-content { padding: 22px 13px; }
+  .page-heading h1 { font-size: 22px; }
+  .page-heading p { font-size: 11px; }
+  .page-heading > .button { min-height: 36px; font-size: 10px; }
+  .stat-card { min-height: 108px; padding: 12px; border-radius: 12px; }
+  .stat-top { font-size: 10px; }
+  .stat-value { font-size: 25px; }
+  .stat-sub { font-size: 9px; }
+  .panel-head { padding: 15px; }
+  .list-toolbar { padding: 11px; }
+  .form-panel { padding: 17px; }
+  .form-panel > label, .form-row label { font-size: 11px; }
+  .detail-title h1 { font-size: 19px; }
+  .description-block, .message { padding: 14px; }
+  .reply-box { margin: 9px; }
+  .help-topic { padding: 18px; }
+  .auth-main { padding: 20px; }
+  .auth-form-wrap h2 { font-size: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
